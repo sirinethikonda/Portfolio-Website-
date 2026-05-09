@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #aa3bff;
+  --color-primary-dark: #8b2fcc;
+  --color-background: #ffffff;
+  --color-foreground: #08060d;
+  --color-background-dark: #0a0a0a;
+  --color-foreground-dark: #f3f4f6;
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-heading: 'Outfit', system-ui, sans-serif;
+}
+
+@layer base {
+  :root {
+    --bg: #ffffff;
+    --text: #08060d;
+    --border: #e5e4e7;
+    --accent: #aa3bff;
+    --card-bg: #f9fafb;
+  }
+
+  .dark {
+    --bg: #0a0a0a;
+    --text: #f3f4f6;
+    --border: #2e303a;
+    --accent: #c084fc;
+    --card-bg: #111111;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Accessibility Requirement for Animations */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
